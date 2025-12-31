@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Love 💖</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body {
+  background: linear-gradient(135deg, #ffe8d9, #fff0e0, #fff5eb); /* soft peach pastel */
+  overflow:hidden;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family: 'Poppins', sans-serif;
+}
+.card {
+  position: relative;
+  background: #fff0e0;
+  border: 5px solid #ffcc99;
+  border-radius: 2rem;
+  padding: 40px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 0 35px rgba(255,204,153,0.7);
+  overflow: hidden;
+  text-align: center;
+}
+.emoji { position:absolute; font-size:2rem; animation:float 3s ease-in-out infinite; text-shadow:0 0 10px rgba(255,204,153,0.5); }
+@keyframes float {0%,100%{transform:translateY(0);}50%{transform:translateY(-15px);}}
+.heartbeat { animation: heartbeat 2s infinite; }
+@keyframes heartbeat {0%,100%{transform:scale(1);}50%{transform:scale(1.2);} }
+.fade-in { opacity:0; animation: fadeIn 2s forwards; }
+@keyframes fadeIn { to { opacity:1; } }
+.sparkle { position:absolute; width:6px; height:6px; border-radius:50%; background:white; opacity:0.8; animation:sparkleAnim 3s infinite; }
+@keyframes sparkleAnim{0%{transform:translateY(0) scale(1);opacity:1;}50%{transform:translateY(-20px) scale(1.5);opacity:0.5;}100%{transform:translateY(0) scale(1);opacity:1;}}
+button { cursor:pointer; }
+</style>
+</head>
+<body>
+<div class="card relative">
+    <!-- Floating emojis -->
+    <div class="emoji" style="top:10px; left:20%;">💖</div>
+    <div class="emoji" style="top:60px; left:70%;">🌸</div>
+    <div class="emoji" style="top:160px; left:35%;">✨</div>
+    <div class="emoji" style="top:230px; left:55%;">🥺</div>
+    
+    <!-- Sparkles -->
+    <div class="sparkle" style="top:50px; left:25%; animation-delay:0s;"></div>
+    <div class="sparkle" style="top:100px; left:60%; animation-delay:1s;"></div>
+    
+    <!-- Main emoji -->
+    <div class="text-8xl mb-4 heartbeat glow" style="text-shadow:0 0 20px #ff9966;">💖</div>
+    
+    <!-- Paragraph -->
+    <p class="fade-in text-lg text-orange-600 mt-2 leading-relaxed">
+        You are my heart, my everything. You are not only my gf you are the one who completes me🥺.I am really nothing without you.
+        I promise to always be there withyou in any situation. Sorry🥺💞✨
+    </p>
+    
+    <!-- Navigation -->
+    <div class="mt-6 flex justify-between">
+        <button onclick="backPage()" class="bg-gray-400 hover:bg-gray-500 text-white px-6 py-2 rounded-full font-semibold shadow-lg transition-all">← Back</button>
+        <button onclick="nextPage()" class="bg-orange-400 hover:bg-orange-500 text-white px-6 py-2 rounded-full font-semibold shadow-lg transition-all">Next →</button>
+    </div>
+</div>
+
+<script>
+function nextPage(){ window.location.href='page4.html'; }
+function backPage(){ window.location.href='page2.html'; }
+</script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Letter 💌</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body {
+  overflow:hidden;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: linear-gradient(135deg,#fff8e1,#fff2d9,#ffeac0);
+  font-family: 'Poppins', sans-serif;
+}
+.card {
+  position:relative;
+  background:#fff5d9;
+  border:5px solid gold;
+  border-radius:2rem;
+  padding:40px;
+  width:90%;
+  max-width:500px;
+  box-shadow:0 0 35px rgba(255,215,0,0.7);
+  overflow:hidden;
+  text-align:center;
+  z-index:10;
+}
+.emoji { position:absolute; font-size:2rem; animation:float 3s ease-in-out infinite; text-shadow:0 0 10px rgba(255,215,0,0.5); }
+@keyframes float {0%,100%{transform:translateY(0);}50%{transform:translateY(-15px);}}
+.fade-in { opacity:0; animation:fadeIn 2s forwards; }
+@keyframes fadeIn { to { opacity:1; } }
+/* Falling petals */
+.petals { position:absolute; width:15px; height:15px; background:pink; border-radius:50%; opacity:0.8; animation:fall 5s linear infinite; }
+@keyframes fall {0%{transform:translateY(-50px) rotate(0deg);}100%{transform:translateY(100vh) rotate(360deg);} }
+/* Sparkles */
+.sparkle { position:absolute; width:6px; height:6px; border-radius:50%; background:white; animation:sparkleAnim 3s infinite; }
+@keyframes sparkleAnim{0%{transform:translateY(0) scale(1);opacity:1;}50%{transform:translateY(-20px) scale(1.5);opacity:0.5;}100%{transform:translateY(0) scale(1);opacity:1;}}
+button { cursor:pointer; }
+</style>
+</head>
+<body>
+
+<!-- Falling petals -->
+<div class="petals" style="left:10%; animation-delay:0s;"></div>
+<div class="petals" style="left:30%; animation-delay:1s;"></div>
+<div class="petals" style="left:50%; animation-delay:2s;"></div>
+<div class="petals" style="left:70%; animation-delay:1.5s;"></div>
+<div class="petals" style="left:90%; animation-delay:2.5s;"></div>
+
+<!-- Floating emojis outside card -->
+<div class="emoji" style="top:10px; left:20%;">💖</div>
+<div class="emoji" style="top:50px; left:70%;">✨</div>
+<div class="emoji" style="top:120px; left:40%;">🌸</div>
+<div class="emoji" style="top:200px; left:60%;">🥺</div>
+
+<div class="card">
+    <div class="text-8xl glow mb-4 cursor-pointer" onclick="openLetter()" style="text-shadow:0 0 25px gold;">❤️</div>
+    <p class="text-gray-500 italic mb-6">Sorry ❤️ Click here to open my letter</p>
+    
+    <div id="letter" class="fade-in hidden">
+        <h2 class="text-3xl font-bold text-pink-500 mb-4">To My Love 💌</h2>
+        <p class="text-lg text-pink-600 mb-4 leading-relaxed">
+            I am deeply sorry for the pain I caused you 💔. 
+            i promise i will never hurt you again😔 please forgive me🥺. 
+            please baby sorry for everything. i will never repeat it again its my promise 🥺✨ i love you soooooooo much mero suprii please forgive me🥺🙏
+        </p>
+    </div>
+    
+    <div class="mt-6 flex justify-between">
+        <button onclick="backPage()" class="bg-gray-400 hover:bg-gray-500 text-white px-6 py-2 rounded-full font-semibold shadow-lg transition-all">← Back</button>
+    </div>
+</div>
+
+<script>
+function openLetter(){
+    document.getElementById('letter').classList.remove('hidden');
+}
+function backPage(){ window.location.href='page3.html'; }
+</script>
+</body>
+</html>

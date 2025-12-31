@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sorry 💖</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body {
+  background: linear-gradient(135deg, #ffe0e9, #ffe8f0, #fff0f5);
+  overflow:hidden;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family: 'Poppins', sans-serif;
+}
+.card {
+  position: relative;
+  background: #fff0f5;
+  border: 5px solid #ffb6c1;
+  border-radius: 2rem;
+  padding: 40px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 0 35px rgba(255,182,193,0.7);
+  overflow: hidden;
+  text-align: center;
+}
+.emoji { position: absolute; font-size: 2rem; animation: float 3s ease-in-out infinite; text-shadow:0 0 10px rgba(255,182,193,0.6); }
+@keyframes float {0%,100%{transform:translateY(0);}50%{transform:translateY(-15px);}}
+.heartbeat { animation: heartbeat 2s infinite; }
+@keyframes heartbeat {0%,100%{transform:scale(1);}50%{transform:scale(1.2);} }
+.fade-in { opacity:0; animation: fadeIn 2s forwards; }
+@keyframes fadeIn { to { opacity:1; } }
+.sparkle { position:absolute; width:6px; height:6px; border-radius:50%; background:white; opacity:0.8; animation:sparkleAnim 3s infinite; }
+@keyframes sparkleAnim{0%{transform:translateY(0) scale(1);opacity:1;}50%{transform:translateY(-20px) scale(1.5);opacity:0.5;}100%{transform:translateY(0) scale(1);opacity:1;}}
+button { cursor:pointer; }
+</style>
+</head>
+<body>
+<div class="card relative">
+    <!-- Floating emojis -->
+    <div class="emoji" style="top:15px; left:20%;">💖</div>
+    <div class="emoji" style="top:70px; left:70%;">🌸</div>
+    <div class="emoji" style="top:160px; left:40%;">✨</div>
+    <div class="emoji" style="top:250px; left:55%;">🥺</div>
+    
+    <!-- Sparkles -->
+    <div class="sparkle" style="top:50px; left:25%; animation-delay:0s;"></div>
+    <div class="sparkle" style="top:100px; left:60%; animation-delay:1s;"></div>
+    <div class="sparkle" style="top:180px; left:40%; animation-delay:2s;"></div>
+    
+    <!-- Main emoji -->
+    <div class="text-8xl mb-4 heartbeat glow" style="text-shadow:0 0 20px #ff69b4;">🥺</div>
+    
+    <!-- Message -->
+    <p class="fade-in text-lg text-pink-600 mt-2 leading-relaxed">
+        I’m truly sorry for hurting you 💔. Pleasee forgive me 🥺
+    </p>
+    
+    <!-- Next Button -->
+    <div class="mt-6">
+        <button onclick="nextPage()" class="bg-pink-400 hover:bg-pink-500 text-white px-8 py-3 rounded-full font-semibold shadow-lg transition-all">Next →</button>
+    </div>
+</div>
+
+<script>
+function nextPage(){ window.location.href='page2.html'; }
+</script>
+</body>
+</html>
